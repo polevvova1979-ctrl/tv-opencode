@@ -5,9 +5,12 @@ setlocal
 rem === Параметры (правьте под свою сеть) ===
 set ADB=C:\Users\SystemX\AppData\Local\Temp\opencode\platform-tools\adb.exe
 set OPENCODE=C:\Users\SystemX\.opencode\bin\opencode.exe
-set PCIP=192.168.0.130
 set BOX=192.168.0.132
 set PORT=4096
+
+rem === Автоопределение IP компьютера в сети 192.168.* (или правьте вручную) ===
+for /f "delims=" %%i in ('powershell -NoProfile -Command "(Get-NetIPAddress -AddressFamily IPv4 ^| Where-Object {$_.IPAddress -like '192.168.*'} ^| Select-Object -First 1).IPAddress"') do set PCIP=%%i
+if "%PCIP%"=="" set PCIP=192.168.0.20
 
 echo === opencode web для доступа с ТВ ===
 

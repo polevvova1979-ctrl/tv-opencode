@@ -6,8 +6,11 @@ rem === Параметры (правьте под свою сеть) ===
 set ADB=C:\Users\SystemX\AppData\Local\Temp\opencode\platform-tools\adb.exe
 set VNC=C:\Program Files\uvnc bvba\UltraVNC\winvnc.exe
 set NOVNC=C:\Users\SystemX\AppData\Local\Temp\opencode\noVNC\noVNC-1.7.0
-set PCIP=192.168.0.130
 set BOX=192.168.0.132
+
+rem === Автоопределение IP компьютера в сети 192.168.* (или правьте вручную) ===
+for /f "delims=" %%i in ('powershell -NoProfile -Command "(Get-NetIPAddress -AddressFamily IPv4 ^| Where-Object {$_.IPAddress -like '192.168.*'} ^| Select-Object -First 1).IPAddress"') do set PCIP=%%i
+if "%PCIP%"=="" set PCIP=192.168.0.20
 
 echo === Дублирование экрана ПК на ТВ ===
 
